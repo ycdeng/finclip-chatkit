@@ -27,7 +27,6 @@ import com.finclip.chatkit.logging.ChatKitLogger
 import com.finclip.chatkit.logging.FileLogHandler
 import com.finclip.chatkit.logging.LogLevel
 import com.finclip.chatkit.model.ConversationRecord
-import com.finclip.chatkit.ui.ChatFragment
 import com.finclip.chatkit.ui.ConversationListFragment
 import com.finclip.convoui.Models.PromptStarter.FinConvoPromptStarter
 import kotlinx.coroutines.flow.collectLatest
@@ -43,8 +42,7 @@ class FullFeatureActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_full_feature)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
+        supportActionBar?.hide()
         setupLogging()
         initChatKit()
         setupUI()
@@ -170,11 +168,11 @@ class FullFeatureActivity : AppCompatActivity() {
     }
 
     private fun openChat(record: ConversationRecord) {
-        val fragment = ChatFragment.newInstance(record.id)
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.fragmentContainer, fragment)
-            .addToBackStack("chat")
-            .commit()
+//        val fragment = ChatFragment.newInstance(record.id)
+//        supportFragmentManager.beginTransaction()
+//            .replace(R.id.fragmentContainer, fragment)
+//            .addToBackStack("chat")
+//            .commit()
     }
 
     private fun showConversationList() {

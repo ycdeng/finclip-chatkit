@@ -35,14 +35,14 @@ android {
         viewBinding = true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.4"
+        kotlinCompilerExtensionVersion = "1.5.14"
     }
 }
 
 dependencies {
     // ChatKit SDK from GitHub Packages
     implementation("com.finclip:chatkit:1.0.7")
-    
+
     // AndroidX
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")

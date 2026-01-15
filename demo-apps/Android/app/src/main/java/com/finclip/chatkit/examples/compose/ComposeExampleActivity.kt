@@ -1,6 +1,7 @@
 package com.finclip.chatkit.examples.compose
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
@@ -9,17 +10,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -31,14 +27,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.finclip.chatkit.ChatKit
 import com.finclip.chatkit.ChatKitCoordinator
-import com.finclip.chatkit.compose.ChatKitChatView
 import com.finclip.chatkit.compose.ConnectionStatusBanner
 import com.finclip.chatkit.error.ChatKitError
 import com.finclip.chatkit.examples.settings.ChatKitHelper
 import com.finclip.chatkit.examples.ui.theme.ChatKitExamplesTheme
 import com.finclip.chatkit.model.ConversationRecord
+import com.finclip.chatkit.compose.ChatKitComposeChatView
 import java.util.UUID
 
 class ComposeExampleActivity : ComponentActivity() {
@@ -71,12 +66,13 @@ fun ComposeExampleScreen(
     var isLoading by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
+    // State for the screen title
+    var screenTitle by remember { mutableStateOf("Compose Example") }
+
     LaunchedEffect(Unit) {
         try {
-            // 添加延迟以演示加载动画 (1秒)
             kotlinx.coroutines.delay(1000)
-            
-            // 使用 ChatKitHelper 创建 coordinator，确保使用正确的服务器配置
+
             val newCoordinator = ChatKitHelper.createCoordinator(context)
             coordinator = newCoordinator
 
@@ -85,6 +81,10 @@ fun ComposeExampleScreen(
                 title = "Compose Chat"
             )
             conversationRecord = record
+
+            if (record.title.isNotBlank()) {
+                screenTitle = record.title
+            }
             isLoading = false
 
         } catch (e: Exception) {
@@ -98,14 +98,19 @@ fun ComposeExampleScreen(
         coordinator?.connectionStatus ?: kotlinx.coroutines.flow.MutableStateFlow("Disconnected")
     }.collectAsState()
 
+    val isConnected = connectionStatus.contains("Connected", ignoreCase = true)
+
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Compose Example") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
-                    }
+            ChatKitComposeHeader(
+                title = screenTitle,
+                isStatusVisible = isConnected, // Green dot logic
+                onMenuClick = onBack, // Mapping Menu button to Back action
+                onAddClick = {
+                    Toast.makeText(context, "Add clicked", Toast.LENGTH_SHORT).show()
+                },
+                onSupportClick = {
+                    Toast.makeText(context, "Support clicked", Toast.LENGTH_SHORT).show()
                 }
             )
         }
@@ -115,7 +120,8 @@ fun ComposeExampleScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            if (!connectionStatus.contains("Connected", ignoreCase = true)) {
+            // Optional: You might want to remove this banner if the Header's green dot is enough
+            if (!isConnected) {
                 ConnectionStatusBanner(
                     status = connectionStatus,
                     modifier = Modifier.fillMaxWidth()
@@ -142,12 +148,12 @@ fun ComposeExampleScreen(
                         )
                     }
                     conversationRecord != null -> {
-                        ChatKitChatView(
+                        ChatKitComposeChatView(
                             sessionId = conversationRecord!!.id,
                             modifier = Modifier.fillMaxSize(),
-                            onMessageSent = { },
-                            onError = { error ->
-                                errorMessage = error.userMessage
+                            onBack = onBack,
+                            onTitleChanged = { newTitle ->
+                                screenTitle = newTitle
                             }
                         )
                     }

@@ -15,7 +15,6 @@ import com.finclip.chatkit.examples.MainActivity
 import com.finclip.chatkit.examples.R
 import com.finclip.chatkit.examples.settings.ChatKitHelper
 import com.finclip.chatkit.model.ConversationRecord
-import com.finclip.chatkit.ui.ChatFragment
 import com.finclip.chatkit.ui.ConversationListFragment
 import com.finclip.chatkit.ui.HistoricalMessagesFragment
 import kotlinx.coroutines.flow.collectLatest
@@ -30,8 +29,7 @@ class ConversationManagementActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conversation_management)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.subtitle = ChatKitHelper.getStatusDescription()
+        supportActionBar?.hide()
 
         initChatKit()
         setupUI()
@@ -71,17 +69,17 @@ class ConversationManagementActivity : AppCompatActivity() {
                     title = "Chat ${System.currentTimeMillis() % 1000}"
                 )
 
-                val fragment = ChatFragment.newInstance(record.id)
-                supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragmentContainer, fragment)
-                    .addToBackStack(null)
-                    .commit()
-
-                Toast.makeText(this@ConversationManagementActivity, 
-                    "Created: ${record.title}", Toast.LENGTH_SHORT).show()
+//                val fragment = ChatFragment.newInstance(record.id)
+//                supportFragmentManager.beginTransaction()
+//                    .replace(R.id.fragmentContainer, fragment)
+//                    .addToBackStack(null)
+//                    .commit()
+//
+//                Toast.makeText(this@ConversationManagementActivity,
+//                    "Created: ${record.title}", Toast.LENGTH_SHORT).show()
 
             } catch (e: Exception) {
-                Toast.makeText(this@ConversationManagementActivity, 
+                Toast.makeText(this@ConversationManagementActivity,
                     "Error: ${e.message}", Toast.LENGTH_LONG).show()
             }
         }
@@ -97,11 +95,11 @@ class ConversationManagementActivity : AppCompatActivity() {
         )
 
         val fragment = ConversationListFragment.newInstance(coordinator, config)
-        
+
         fragment.setOnConversationSelectedListener { record ->
             openConversation(record)
         }
-        
+
         fragment.setOnNewConversationClickListener {
             createNewConversation()
         }
@@ -113,11 +111,11 @@ class ConversationManagementActivity : AppCompatActivity() {
     }
 
     private fun openConversation(record: ConversationRecord) {
-        val fragment = ChatFragment.newInstance(record.id)
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.fragmentContainer, fragment)
-            .addToBackStack(null)
-            .commit()
+//        val fragment = ChatFragment.newInstance(record.id)
+//        supportFragmentManager.beginTransaction()
+//            .replace(R.id.fragmentContainer, fragment)
+//            .addToBackStack(null)
+//            .commit()
     }
 
     private fun showSearchDialog() {
@@ -155,13 +153,13 @@ class ConversationManagementActivity : AppCompatActivity() {
 
     private fun showHistoricalMessages(sessionId: UUID) {
         val fragment = HistoricalMessagesFragment.newInstance(sessionId)
-        fragment.setOnOpenFullChatListener { id ->
-            val chatFragment = ChatFragment.newInstance(id)
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragmentContainer, chatFragment)
-                .addToBackStack(null)
-                .commit()
-        }
+//        fragment.setOnOpenFullChatListener { id ->
+//            val chatFragment = ChatFragment.newInstance(id)
+//            supportFragmentManager.beginTransaction()
+//                .replace(R.id.fragmentContainer, chatFragment)
+//                .addToBackStack(null)
+//                .commit()
+//        }
 
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)

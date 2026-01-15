@@ -13,8 +13,8 @@ import com.finclip.chatkit.PromptStarterBehaviorMode
 import com.finclip.chatkit.StatusBannerStyle
 import com.finclip.chatkit.examples.MainActivity
 import com.finclip.chatkit.examples.R
+import com.finclip.chatkit.examples.extensions.CalendarContextProvider
 import com.finclip.chatkit.examples.settings.ChatKitHelper
-import com.finclip.chatkit.ui.ChatFragment
 import com.finclip.convoui.Models.PromptStarter.FinConvoPromptStarter
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -43,10 +43,10 @@ class ConfigurationActivity : AppCompatActivity() {
                     title = "Configured Chat"
                 )
 
-                val fragment = ChatFragment.newInstance(record.id)
-                supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragmentContainer, fragment)
-                    .commit()
+//                val fragment = ChatFragment.newInstance(record.id)
+//                supportFragmentManager.beginTransaction()
+//                    .replace(R.id.fragmentContainer, fragment)
+//                    .commit()
 
             } catch (e: Exception) {
                 Toast.makeText(this@ConfigurationActivity, "Error: ${e.message}", Toast.LENGTH_LONG).show()
@@ -107,7 +107,8 @@ class ConfigurationActivity : AppCompatActivity() {
             inputMaxLength = 2000,
             inputAllowsMultiline = true,
             paginationEnabled = true,
-            paginationPageSize = 50
+            paginationPageSize = 50,
+            composerContextProvider = listOf(CalendarContextProvider(this))
         )
     }
 
